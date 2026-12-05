@@ -84,12 +84,12 @@
   "author": "IcanBENCHurCAT",
   "license": "MIT",
   "overrides": {
-    "ws": "^8.21.1",
+    "ws": "$ws",
     "viem": {
-      "ws": "^8.21.1"
+      "ws": "$ws"
     },
     "@walletconnect/utils": {
-      "ws": "^8.21.1"
+      "ws": "$ws"
     },
     "decode-uri-component": "^0.5.1",
     "uuid": "^11.1.1",
@@ -98,13 +98,13 @@
     "follow-redirects": "^1.16.2",
     "abitype": "^1.3.0",
     "@coinbase/cdp-sdk": {
-      "zod": "^4.6.7"
+      "zod": "$zod"
     },
     "@reown/appkit-wallet": {
-      "zod": "^4.6.7"
+      "zod": "$zod"
     },
     "x402": {
-      "zod": "^4.6.7"
+      "zod": "$zod"
     },
     "eslint": {
       "minimatch": "^11.0.1"
