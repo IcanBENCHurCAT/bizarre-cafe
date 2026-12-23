@@ -37,7 +37,7 @@
     "algosdk": "^3.9.0",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
-    "hono": "^4.13.22",
+    "hono": "^4.13.28",
     "jose": "^6.2.18",
     "js-tokens": "^10.0.1",
     "key-did-provider-ed25519": "^4.0.2",
