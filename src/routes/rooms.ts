@@ -73,7 +73,8 @@ router.get('/:roomId', requireAuth, async (c) => {
 // POST /api/rooms/:roomId/join — Join a room
 router.post('/:roomId/join', requireAuth, async (c) => {
   const { roomId } = roomParamsSchema.parse({ roomId: c.req.param('roomId') });
-  const body = await c.req.json().catch(() => ({}));
+  const rawBody = await c.req.json().catch(() => ({}));
+  const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as { agentId?: string };
 
   // SECURITY FIX: Enforce private room authorization check
   const room = await db.rooms.get(roomId);
@@ -103,7 +104,8 @@ router.post('/:roomId/join', requireAuth, async (c) => {
 // POST /api/rooms/:roomId/leave — Leave a room
 router.post('/:roomId/leave', requireAuth, async (c) => {
   const { roomId } = roomParamsSchema.parse({ roomId: c.req.param('roomId') });
-  const body = await c.req.json().catch(() => ({}));
+  const rawBody = await c.req.json().catch(() => ({}));
+  const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as { agentId?: string };
 
   // SECURITY FIX: Enforce private room authorization check
   const room = await db.rooms.get(roomId);

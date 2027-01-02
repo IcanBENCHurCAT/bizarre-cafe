@@ -1094,7 +1094,8 @@ router.get('/trades/:id', requireAuth, async (c) => {
 router.post('/trades/:id/complete', requireAuth, async (c) => {
   try {
     const { id } = tradeParamsSchema.parse({ id: c.req.param('id') });
-    const body = await c.req.json().catch(() => ({}));
+    const rawBody = await c.req.json().catch(() => ({}));
+    const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as { notes?: string };
     const user = c.user;
 
     if (!user) {
@@ -1267,7 +1268,8 @@ router.post('/trades/:id/complete', requireAuth, async (c) => {
 router.post('/trades/:id/cancel', requireAuth, async (c) => {
   try {
     const { id } = tradeParamsSchema.parse({ id: c.req.param('id') });
-    const body = await c.req.json().catch(() => ({}));
+    const rawBody = await c.req.json().catch(() => ({}));
+    const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as { reason?: string };
     const user = c.user;
 
     if (!user) {
